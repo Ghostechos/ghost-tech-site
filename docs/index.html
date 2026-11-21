@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghost-tech — accès à distance pour Windows</title>
+  <meta name="description" content="SSH, fichiers, Bureau à distance, VNC, Telnet, port série, tunnels et outils réseau dans une seule appli Windows. Gratuit.">
+  <meta property="og:title" content="Ghost-tech">
+  <meta property="og:description" content="SSH, fichiers, Bureau à distance, VNC, tunnels et outils réseau dans une seule appli Windows.">
+  <meta property="og:image" content="img/ecran-partage.jpg">
+  <link rel="icon" href="img/favicon.png">
+  <style>
+    :root {
+      --fond: #161616;
+      --barre: #1b1b1b;
+      --surface: #232323;
+      --ligne: #333333;
+      --texte: #ececec;
+      --doux: #a3a3a3;
+      --faible: #787878;
+      --accent: #f2c443;
+      --accent-texte: #1f1a08;
+      --ui: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .large { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .etroit { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+    .etroit > * { max-width: 780px; }
+
+    /* ---------------------------------------------------------------- en-tête */
+    header.haut { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .marque { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+    .marque img { width: 28px; height: 28px; }
+    header.haut nav { display: flex; gap: 22px; font-size: 15px; }
+    header.haut nav a { color: var(--doux); text-decoration: none; }
+    header.haut nav a:hover { color: var(--texte); }
+
+    /* ---------------------------------------------------------------- accroche */
+    .accroche { padding: 72px 0 40px; }
+    .accroche h1 { margin: 0; max-width: 16ch; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.025em; font-weight: 650; }
+    .accroche p { margin: 22px 0 0; max-width: 54ch; font-size: 19px; color: var(--doux); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 8px;
+      border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); font: 600 15px var(--ui); text-decoration: none;
+    }
+    .btn:hover { background: #2c2c2c; }
+    .btn.principal { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+    .btn.principal:hover { background: #f6cf5f; }
+    .btn small { font-weight: 400; opacity: 0.75; }
+    .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+    .version { margin-top: 14px; font-size: 14px; color: var(--faible); }
+
+    /* la capture principale, présentée comme une fenêtre */
+    .fenetre { margin-top: 56px; border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+    .fenetre img { width: 100%; height: auto; aspect-ratio: 1360 / 860; }
+
+    /* ---------------------------------------------------------------- sections */
+    section { padding: 96px 0 0; }
+    h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 650; }
+    .intro { margin: 0 0 32px; color: var(--doux); max-width: 60ch; }
+
+    table.connexions { width: 100%; border-collapse: collapse; }
+    .connexions td { padding: 14px 0; border-top: 1px solid var(--ligne); vertical-align: top; }
+    .connexions td:first-child { width: 220px; padding-right: 24px; font-weight: 600; }
+    .connexions td:last-child { color: var(--doux); }
+    .connexions tr:last-child td { border-bottom: 1px solid var(--ligne); }
+
+    /* ---------------------------------------------------------------- vitrine en onglets (comme dans l'appli) */
+    .vitrine { border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; background: var(--barre); }
+    .vitrine [role="tablist"] { display: flex; gap: 2px; padding: 8px 8px 0; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px 0 var(--ligne); }
+    .vitrine [role="tab"] {
+      flex: none; height: 38px; padding: 0 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0;
+      background: none; color: var(--doux); font: 500 15px var(--ui); cursor: pointer; white-space: nowrap;
+    }
+    .vitrine [role="tab"]:hover { color: var(--texte); background: #222; }
+    .vitrine [role="tab"][aria-selected="true"] { position: relative; z-index: 1; margin-bottom: -1px; height: 39px; background: var(--surface); border-color: var(--ligne); color: var(--texte); }
+    .vitrine [role="tabpanel"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); background: var(--surface); }
+    .vitrine [role="tabpanel"][hidden] { display: none; }
+    .vitrine .texte { padding: 32px 28px; }
+    .vitrine h3 { margin: 0 0 10px; font-size: 21px; line-height: 1.25; }
+    .vitrine p { margin: 0 0 12px; color: var(--doux); font-size: 15px; }
+    .vitrine ul { margin: 0; padding-left: 18px; color: var(--doux); font-size: 15px; }
+    .vitrine li { margin: 4px 0; }
+    .vitrine figure { margin: 0; border-left: 1px solid var(--ligne); background: #111; }
+    .vitrine figure img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+    /* ---------------------------------------------------------------- sécurité */
+    .colonnes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .colonnes h3 { margin: 0 0 6px; font-size: 17px; }
+    .colonnes p { margin: 0; color: var(--doux); font-size: 15px; }
+
+    /* ---------------------------------------------------------------- installation */
+    ol.etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; }
+    ol.etapes li { counter-increment: e; display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; padding: 18px 0; border-top: 1px solid var(--ligne); }
+    ol.etapes li::before { content: counter(e); grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--ligne); color: var(--doux); font-size: 14px; }
+    ol.etapes strong { font-weight: 600; }
+    ol.etapes span { color: var(--doux); font-size: 15px; }
+    code { font: 14px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--ligne); }
+
+    #telecharger { padding-bottom: 24px; }
+    .telechargement { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .choix { padding: 24px; border: 1px solid var(--ligne); border-radius: 12px; background: var(--surface); }
+    .choix h3 { margin: 0 0 6px; font-size: 18px; }
+    .choix p { margin: 0 0 18px; color: var(--doux); font-size: 15px; }
+
+    footer { margin-top: 96px; padding: 28px 0 40px; border-top: 1px solid var(--ligne); color: var(--faible); font-size: 14px; }
+    footer .large { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 860px) {
+      header.haut nav { display: none; }
+      .accroche { padding-top: 40px; }
+      .vitrine [role="tabpanel"] { grid-template-columns: 1fr; }
+      .vitrine figure { border-left: 0; border-top: 1px solid var(--ligne); }
+      .colonnes, .telechargement { grid-template-columns: 1fr; }
+      .connexions td:first-child { width: 130px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="large">
+    <header class="haut">
+      <a class="marque" href="#"><img src="img/icone.png" alt="" width="28" height="28">Ghost-tech</a>
+      <nav aria-label="Sommaire">
+        <a href="#connexions">Connexions</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#telecharger">Télécharger</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <div class="large accroche">
+      <h1>Tous tes accès à distance, dans une seule fenêtre.</h1>
+      <p>SSH, fichiers du serveur, Bureau à distance, VNC, Telnet, câble console et tunnels. Plus un terminal PowerShell ou WSL, des outils réseau et un serveur TFTP. Pour Windows, gratuit.</p>
+      <div class="actions">
+        <a class="btn principal lien-setup" href="#telecharger">Télécharger pour Windows <small class="taille-setup"></small></a>
+        <a class="btn" href="#fonctions">Voir ce qu'il fait</a>
+      </div>
+      <div class="version" id="version">Windows 10 et 11, 64 bits.</div>
+      <div class="fenetre">
+        <img src="img/ecran-partage.jpg" alt="Ghost-tech avec quatre onglets affichés en même temps : un bureau VNC, un terminal, une session SSH avec ses fichiers et un switch en Telnet" width="1360" height="860">
+      </div>
+    </div>
+
+    <section id="connexions" class="etroit">
+      <h2>Une appli à la place de six</h2>
+      <p class="intro">Chaque connexion s'ouvre dans son onglet. Tu enregistres tes serveurs une fois, tu les ranges en dossiers, puis un double-clic suffit.</p>
+      <table class="connexions">
+        <tr><td>SSH</td><td>Les serveurs Linux, le NAS, les Raspberry Pi. Avec rebond par un bastion, clés, agent OpenSSH et Pageant.</td></tr>
+        <tr><td>Fichiers (SFTP)</td><td>Les fichiers du serveur à côté du terminal. Glisser-déposer depuis l'Explorateur, et modification directe avec ton éditeur.</td></tr>
+        <tr><td>Bureau à distance</td><td>Les PC et serveurs Windows, directement ou à travers un tunnel SSH.</td></tr>
+        <tr><td>VNC</td><td>Un bureau Linux ou Mac, affiché dans un onglet.</td></tr>
+        <tr><td>Telnet et port série</td><td>Le vieux matériel réseau et le câble console des switchs et routeurs.</td></tr>
+        <tr><td>Terminal du PC</td><td>PowerShell, l'invite de commandes, Git Bash et tes distributions WSL.</td></tr>
+      </table>
+    </section>
+
+    <section id="fonctions" class="large">
+      <h2>Fait pour le travail de tous les jours</h2>
+      <p class="intro">Les outils qu'un technicien ou un admin utilise tous les jours, réunis dans la même interface.</p>
+      <div class="vitrine">
+        <div role="tablist" aria-label="Fonctions de Ghost-tech">
+          <button role="tab" aria-selected="true" aria-controls="p-fichiers" id="o-fichiers">Fichiers</button>
+          <button role="tab" aria-selected="false" aria-controls="p-partage" id="o-partage" tabindex="-1">Écran partagé</button>
+          <button role="tab" aria-selected="false" aria-controls="p-ports" id="o-ports" tabindex="-1">Outils réseau</button>
+          <button role="tab" aria-selected="false" aria-controls="p-tftp" id="o-tftp" tabindex="-1">Serveur TFTP</button>
+          <button role="tab" aria-selected="false" aria-controls="p-tunnels" id="o-tunnels" tabindex="-1">Tunnels</button>
+          <button role="tab" aria-selected="false" aria-controls="p-cles" id="o-cles" tabindex="-1">Clés SSH</button>
+          <button role="tab" aria-selected="false" aria-controls="p-themes" id="o-themes" tabindex="-1">Thèmes</button>
+        </div>
+
+        <div role="tabpanel" id="p-fichiers" aria-labelledby="o-fichiers">
+          <div class="texte">
+            <h3>Les fichiers du serveur, à côté du terminal</h3>
+            <p>À l'ouverture d'une session SSH, le panneau des fichiers apparaît tout seul.</p>
+            <ul>
+              <li>Glisse des fichiers depuis l'Explorateur pour les envoyer.</li>
+              <li>Double-clique sur un fichier : il s'ouvre dans ton éditeur et repart sur le serveur à chaque enregistrement.</li>
+              <li>Le panneau suit le dossier où tu es dans le terminal.</li>
+              <li>Les macros rejouent une suite de commandes en un clic.</li>
+            </ul>
+          </div>
+          <figure><img src="img/terminal-fichiers.jpg" alt="Session SSH avec le panneau des fichiers" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-partage" aria-labelledby="o-partage" hidden>
+          <div class="texte">
+            <h3>2 ou 4 onglets en même temps</h3>
+            <p>Garde un œil sur un serveur pendant que tu travailles sur un autre.</p>
+            <ul>
+              <li>Mélange SSH, VNC, Telnet et PowerShell dans la même grille.</li>
+              <li>La diffusion envoie ce que tu tapes dans plusieurs terminaux à la fois : une seule mise à jour pour 5 serveurs.</li>
+            </ul>
+          </div>
+          <figure><img src="img/ecran-partage.jpg" alt="Quatre onglets côte à côte" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-ports" aria-labelledby="o-ports" hidden>
+          <div class="texte">
+            <h3>Ping, traceroute et scanner de ports</h3>
+            <p>Pour savoir si une machine répond, où ça bloque, et quels services tournent dessus.</p>
+            <ul>
+              <li>Le scanner reconnaît SSH, VNC et Telnet, même sur un port inhabituel.</li>
+              <li>Un service trouvé devient une session en un clic.</li>
+            </ul>
+          </div>
+          <figure><img src="img/ports.jpg" alt="Le scanner de ports" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-tftp" aria-labelledby="o-tftp" hidden>
+          <div class="texte">
+            <h3>Un serveur TFTP en un clic</h3>
+            <p>Pour mettre à jour un switch, un routeur ou un téléphone IP, ou sauvegarder sa configuration.</p>
+            <ul>
+              <li>Choisis un dossier, démarre : l'adresse à taper sur l'équipement s'affiche.</li>
+              <li>Par défaut, les équipements peuvent seulement lire. L'envoi vers ton PC s'active à part.</li>
+            </ul>
+          </div>
+          <figure><img src="img/tftp.jpg" alt="Le serveur TFTP et la liste des transferts" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-tunnels" aria-labelledby="o-tunnels" hidden>
+          <div class="texte">
+            <h3>Des tunnels SSH sans ligne de commande</h3>
+            <p>Local, distant ou proxy SOCKS, réglés dans une fenêtre.</p>
+            <ul>
+              <li>Ils tournent en fond et se relancent si la connexion tombe.</li>
+              <li>Un Bureau à distance ou un VNC peut passer par SSH en un clic : le port n'a pas besoin d'être ouvert sur Internet.</li>
+            </ul>
+          </div>
+          <figure><img src="img/tunnels.jpg" alt="La page des tunnels" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-cles" aria-labelledby="o-cles" hidden>
+          <div class="texte">
+            <h3>Fini les mots de passe</h3>
+            <p>Crée une clé SSH Ed25519, puis installe-la sur un serveur en un clic. La session l'utilise ensuite toute seule.</p>
+          </div>
+          <figure><img src="img/cles.jpg" alt="La gestion des clés SSH" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-themes" aria-labelledby="o-themes" hidden>
+          <div class="texte">
+            <h3>À ton goût</h3>
+            <p>Interface sombre ou claire, et 6 thèmes de terminal : Graphite, Clair, Solarisé sombre, Nuit bleue, Phosphore vert, Écran ambre.</p>
+          </div>
+          <figure><img src="img/theme-phosphore.jpg" alt="Le thème Phosphore vert" loading="lazy" width="1360" height="860"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="securite" class="large">
+      <h2>Tes accès restent à toi</h2>
+      <p class="intro">Ghost-tech ne passe par aucun serveur intermédiaire : il se connecte directement de ton PC à tes machines.</p>
+      <div class="colonnes">
+        <div>
+          <h3>Coffre chiffré</h3>
+          <p>Mots de passe et phrases de passe chiffrés en AES-256 avec ton mot de passe maître. Le coffre se verrouille tout seul.</p>
+        </div>
+        <div>
+          <h3>Empreintes vérifiées</h3>
+          <p>À la première connexion, l'empreinte du serveur est retenue. Si elle change, Ghost-tech t'alerte avant de continuer.</p>
+        </div>
+        <div>
+          <h3>Rien qui fuit</h3>
+          <p>Les sessions exportées ne contiennent jamais de mot de passe. La double authentification est prise en charge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="telecharger" class="etroit">
+      <h2>Télécharger</h2>
+      <p class="intro" id="version-bas">Windows 10 et 11, 64 bits. Gratuit, sans limite de sessions ni de tunnels.</p>
+      <div class="telechargement">
+        <div class="choix">
+          <h3>Installateur</h3>
+          <p>S'installe comme une appli normale, avec un raccourci sur le bureau.</p>
+          <a class="btn principal lien-setup" href="#">Ghost-tech-Setup <small class="taille-setup"></small></a>
+        </div>
+        <div class="choix">
+          <h3>Version portable</h3>
+          <p>Un seul .exe, sans installation. Tes sessions restent à côté, sur la clé USB par exemple.</p>
+          <a class="btn lien-portable" href="#">Ghost-tech-Portable <small class="taille-portable"></small></a>
+        </div>
+      </div>
+
+      <h3 style="margin: 48px 0 8px; font-size: 18px;">Premier lancement</h3>
+      <ol class="etapes">
+        <li><strong>Lance le fichier téléchargé</strong><span>L'installateur te laisse choisir le dossier d'installation.</span></li>
+        <li><strong>Si Windows affiche un écran bleu « Windows a protégé votre ordinateur »</strong><span>Clique sur « Informations complémentaires », puis « Exécuter quand même ». Le message apparaît parce que l'appli n'est pas encore signée.</span></li>
+        <li><strong>Connecte-toi</strong><span>Sur l'accueil, tape par exemple <code>root@192.168.1.10</code> et appuie sur Entrée.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="large">
+      <span>Ghost-tech, créé par PIYAS alias Ghosty.</span>
+      <a href="#" class="lien-versions">Toutes les versions</a>
+    </div>
+  </footer>
+
+  <script>
+    // Dépôt public où sont publiées les versions (.exe)
+    const DEPOT = 'Ghostechos/ghost-tech-site';
+    const PAGE_VERSIONS = `https://github.com/${DEPOT}/releases`;
+
+    document.querySelectorAll('.lien-versions').forEach((a) => { a.href = PAGE_VERSIONS; });
+
+    // Onglets de la vitrine (clavier : flèches gauche / droite)
+    const onglets = [...document.querySelectorAll('.vitrine [role="tab"]')];
+    function choisir(o) {
+      for (const x of onglets) {
+        const oui = x === o;
+        x.setAttribute('aria-selected', oui);
+        x.tabIndex = oui ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !oui;
+      }
+    }
+    onglets.forEach((o, i) => {
+      o.addEventListener('click', () => choisir(o));
+      o.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const n = onglets[(i + (e.key === 'ArrowRight' ? 1 : onglets.length - 1)) % onglets.length];
+        choisir(n);
+        n.focus();
+      });
+    });
+
+    // Liens de téléchargement : toujours la dernière version publiée
+    const mo = (o) => `${(o / 1048576).toFixed(0)} Mo`;
+    fetch(`https://api.github.com/repos/${DEPOT}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((v) => {
+        const setup = v.assets.find((a) => /Setup.*\.exe$/i.test(a.name));
+        const portable = v.assets.find((a) => /Portable.*\.exe$/i.test(a.name));
+        if (setup) document.querySelectorAll('.lien-setup').forEach((a) => { a.href = setup.browser_download_url; });
+        if (portable) document.querySelectorAll('.lien-portable').forEach((a) => { a.href = portable.browser_download_url; });
+        if (setup) document.querySelectorAll('.taille-setup').forEach((s) => { s.textContent = mo(setup.size); });
+        if (portable) document.querySelectorAll('.taille-portable').forEach((s) => { s.textContent = mo(portable.size); });
+        const date = new Date(v.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        const texte = `Version ${v.tag_name.replace(/^v/, '')}, publiée le ${date}. Windows 10 et 11, 64 bits.`;
+        document.getElementById('version').textContent = texte;
+      })
+      .catch(() => {
+        // pas encore de version publiée (ou l'API GitHub ne répond pas) : on renvoie vers la page des versions
+        document.querySelectorAll('.lien-setup, .lien-portable').forEach((a) => { a.href = PAGE_VERSIONS; });
+      });
+  </script>
+</body>
+</html>
