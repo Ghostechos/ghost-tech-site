@@ -62,6 +62,9 @@
     .fenetre { margin-top: 56px; border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
     .fenetre img { width: 100%; height: auto; aspect-ratio: 1360 / 860; }
 
+    .video-cadre { border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; background: #000; }
+    .video-cadre video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
     /* ---------------------------------------------------------------- sections */
     section { padding: 96px 0 0; }
     h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -0.015em; font-weight: 650; }
@@ -165,6 +168,16 @@
         <img src="img/ecran-partage.jpg" alt="Ghost-tech avec quatre onglets affichés en même temps : un bureau VNC, un terminal, une session SSH avec ses fichiers et un switch en Telnet" width="1360" height="860">
       </div>
     </div>
+
+    <section id="video" class="large">
+      <h2>Ghost-tech en 50 secondes</h2>
+      <div class="video-cadre">
+        <video controls preload="metadata" playsinline poster="video/affiche.jpg" width="1920" height="1080">
+          <source src="video/ghost-tech-presentation.mp4" type="video/mp4">
+          Ton navigateur ne lit pas cette vidéo : <a href="video/ghost-tech-presentation.mp4">télécharge-la ici</a>.
+        </video>
+      </div>
+    </section>
 
     <section id="connexions" class="etroit">
       <h2>Une appli à la place de six</h2>
