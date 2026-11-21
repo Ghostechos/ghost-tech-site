@@ -17,6 +17,38 @@ Windows 10 et 11, 64 bits.
 
 Au premier lancement, si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires », puis « Exécuter quand même ».
 
+## Feuille de route
+
+**Version 0.1** ✅
+- SSH, Telnet, Bureau à distance, VNC, port série
+- Sessions rangées en dossiers
+- Fichiers du serveur (SFTP) et modification directe
+- Tunnels local, distant et SOCKS
+- Rebond SSH et diffusion
+- Coffre de mots de passe chiffré
+
+**Version 0.2** ✅
+- Terminal du PC : PowerShell, CMD, WSL, Git Bash
+- Écran partagé en 2 ou 4
+- Ping, traceroute, scanner de ports
+- Serveur TFTP
+- Création et installation de clés SSH
+- Suivi du dossier, macros, thèmes
+- Onglets modernisés
+
+**Ensuite** 🔜
+- [ ] Mise à jour automatique depuis l'appli
+- [ ] Recherche dans le terminal (Ctrl+F)
+- [ ] Journal des sessions enregistré dans un fichier
+- [ ] Import des sessions PuTTY
+- [ ] Sessions FTP et FTPS
+- [ ] Raccourcis clavier personnalisables
+- [ ] Calculateur d'adresses IP et Wake-on-LAN
+- [ ] Application signée (fin de l'avertissement Windows)
+- [ ] Version anglaise
+
+Une idée ou un bug ? Ouvre une discussion dans l'onglet [Issues](../../issues).
+
 ## Présentation
 
 Toutes les fonctions sont sur la page : **https://ghostechos.github.io/ghost-tech-site/**

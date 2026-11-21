@@ -106,6 +106,19 @@
     code { font: 14px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--ligne); }
 
     #telecharger { padding-bottom: 24px; }
+
+    /* feuille de route */
+    .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .etape-route { padding: 24px; border: 1px solid var(--ligne); border-radius: 12px; background: var(--surface); }
+    .etape-route h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 18px; }
+    .etat { padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--ligne); color: var(--doux); }
+    .etat.fait { color: #4ade80; border-color: rgba(74, 222, 128, 0.35); }
+    .etat.prevu { color: var(--accent); border-color: rgba(242, 196, 67, 0.35); }
+    .etape-route ul { margin: 0; padding: 0; list-style: none; color: var(--doux); font-size: 15px; }
+    .etape-route li { padding: 7px 0 7px 22px; position: relative; border-top: 1px solid #2b2b2b; }
+    .etape-route li:first-child { border-top: 0; }
+    .etape-route li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--faible); }
+    .etape-route.faite li::before { background: #4ade80; border-color: #4ade80; }
     .telechargement { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .choix { padding: 24px; border: 1px solid var(--ligne); border-radius: 12px; background: var(--surface); }
     .choix h3 { margin: 0 0 6px; font-size: 18px; }
@@ -119,7 +132,7 @@
       .accroche { padding-top: 40px; }
       .vitrine [role="tabpanel"] { grid-template-columns: 1fr; }
       .vitrine figure { border-left: 0; border-top: 1px solid var(--ligne); }
-      .colonnes, .telechargement { grid-template-columns: 1fr; }
+      .colonnes, .telechargement, .route { grid-template-columns: 1fr; }
       .connexions td:first-child { width: 130px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -133,6 +146,7 @@
         <a href="#connexions">Connexions</a>
         <a href="#fonctions">Fonctions</a>
         <a href="#securite">Sécurité</a>
+        <a href="#feuille-de-route">Feuille de route</a>
         <a href="#telecharger">Télécharger</a>
       </nav>
     </header>
@@ -274,6 +288,50 @@
         <div>
           <h3>Rien qui fuit</h3>
           <p>Les sessions exportées ne contiennent jamais de mot de passe. La double authentification est prise en charge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="feuille-de-route" class="large">
+      <h2>Feuille de route</h2>
+      <p class="intro">Ce qui est déjà dans Ghost-tech, et ce qui arrive ensuite. Une idée ou un bug ? Ouvre une discussion dans l'onglet Issues du dépôt.</p>
+      <div class="route">
+        <div class="etape-route faite">
+          <h3>Version 0.1 <span class="etat fait">Fait</span></h3>
+          <ul>
+            <li>SSH, Telnet, Bureau à distance, VNC, port série</li>
+            <li>Sessions rangées en dossiers</li>
+            <li>Fichiers du serveur (SFTP) et modification directe</li>
+            <li>Tunnels local, distant et SOCKS</li>
+            <li>Rebond SSH et diffusion</li>
+            <li>Coffre de mots de passe chiffré</li>
+          </ul>
+        </div>
+        <div class="etape-route faite">
+          <h3>Version 0.2 <span class="etat fait">Fait</span></h3>
+          <ul>
+            <li>Terminal du PC : PowerShell, CMD, WSL, Git Bash</li>
+            <li>Écran partagé en 2 ou 4</li>
+            <li>Ping, traceroute, scanner de ports</li>
+            <li>Serveur TFTP</li>
+            <li>Création et installation de clés SSH</li>
+            <li>Suivi du dossier, macros, thèmes</li>
+            <li>Onglets modernisés</li>
+          </ul>
+        </div>
+        <div class="etape-route">
+          <h3>Ensuite <span class="etat prevu">Prévu</span></h3>
+          <ul>
+            <li>Mise à jour automatique depuis l'appli</li>
+            <li>Recherche dans le terminal (Ctrl+F)</li>
+            <li>Journal des sessions enregistré dans un fichier</li>
+            <li>Import des sessions PuTTY</li>
+            <li>Sessions FTP et FTPS</li>
+            <li>Raccourcis clavier personnalisables</li>
+            <li>Calculateur d'adresses IP et Wake-on-LAN</li>
+            <li>Application signée (fin de l'avertissement Windows)</li>
+            <li>Version anglaise</li>
+          </ul>
         </div>
       </div>
     </section>
