@@ -11,10 +11,10 @@
   <link rel="icon" href="img/favicon.png">
   <style>
     :root {
-      --fond: #161616;
-      --barre: #1b1b1b;
-      --surface: #232323;
-      --ligne: #333333;
+      --fond: #141414;
+      --barre: #141414;
+      --surface: #1e1e1e;
+      --ligne: #2c2c2c;
       --texte: #ececec;
       --doux: #a3a3a3;
       --faible: #787878;
@@ -51,7 +51,7 @@
       display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 8px;
       border: 1px solid var(--ligne); background: var(--surface); color: var(--texte); font: 600 15px var(--ui); text-decoration: none;
     }
-    .btn:hover { background: #2c2c2c; }
+    .btn:hover { background: #2b2b2b; }
     .btn.principal { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
     .btn.principal:hover { background: #f6cf5f; }
     .btn small { font-weight: 400; opacity: 0.75; }
@@ -80,11 +80,11 @@
     .vitrine { border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; background: var(--barre); }
     .vitrine [role="tablist"] { display: flex; gap: 2px; padding: 8px 8px 0; overflow-x: auto; scrollbar-width: none; box-shadow: inset 0 -1px 0 var(--ligne); }
     .vitrine [role="tab"] {
-      flex: none; height: 38px; padding: 0 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0;
+      flex: none; height: 38px; padding: 0 16px; border: 0; border-radius: 8px 8px 0 0;
       background: none; color: var(--doux); font: 500 15px var(--ui); cursor: pointer; white-space: nowrap;
     }
-    .vitrine [role="tab"]:hover { color: var(--texte); background: #222; }
-    .vitrine [role="tab"][aria-selected="true"] { position: relative; z-index: 1; margin-bottom: -1px; height: 39px; background: var(--surface); border-color: var(--ligne); color: var(--texte); }
+    .vitrine [role="tab"]:hover { color: var(--texte); background: #1b1b1b; }
+    .vitrine [role="tab"][aria-selected="true"] { position: relative; z-index: 1; margin-bottom: -1px; height: 39px; background: var(--surface); box-shadow: inset 0 2px 0 var(--accent), inset 1px 0 0 var(--ligne), inset -1px 0 0 var(--ligne); color: var(--texte); }
     .vitrine [role="tabpanel"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); background: var(--surface); }
     .vitrine [role="tabpanel"][hidden] { display: none; }
     .vitrine .texte { padding: 32px 28px; }
@@ -92,7 +92,7 @@
     .vitrine p { margin: 0 0 12px; color: var(--doux); font-size: 15px; }
     .vitrine ul { margin: 0; padding-left: 18px; color: var(--doux); font-size: 15px; }
     .vitrine li { margin: 4px 0; }
-    .vitrine figure { margin: 0; border-left: 1px solid var(--ligne); background: #111; }
+    .vitrine figure { margin: 0; border-left: 1px solid var(--ligne); background: #141414; }
     .vitrine figure img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
     /* ---------------------------------------------------------------- sécurité */
@@ -335,7 +335,7 @@
           </ul>
         </div>
         <div class="etape-route faite">
-          <h3>Versions 0.2 et 0.2.1 <span class="etat fait">Fait</span></h3>
+          <h3>Versions 0.2 à 0.3 <span class="etat fait">Fait</span></h3>
           <ul>
             <li>Terminal du PC : PowerShell, CMD, WSL, Git Bash</li>
             <li>Écran partagé en 2 ou 4</li>
@@ -345,6 +345,7 @@
             <li>Suivi du dossier, macros, thèmes</li>
             <li>Onglets modernisés</li>
             <li>Page « Nouvel onglet » : choisir SSH, Bureau à distance, VNC… (0.2.1)</li>
+            <li>Nouveau design : panneaux arrondis, onglets façon Windows 11, adresse sous chaque session (0.3)</li>
           </ul>
         </div>
         <div class="etape-route">
