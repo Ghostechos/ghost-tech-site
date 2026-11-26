@@ -197,7 +197,8 @@
       <p class="intro">Les outils qu'un technicien ou un admin utilise tous les jours, réunis dans la même interface.</p>
       <div class="vitrine">
         <div role="tablist" aria-label="Fonctions de Ghost-tech">
-          <button role="tab" aria-selected="true" aria-controls="p-fichiers" id="o-fichiers">Fichiers</button>
+          <button role="tab" aria-selected="true" aria-controls="p-nouvel" id="o-nouvel">Nouvel onglet</button>
+          <button role="tab" aria-selected="false" aria-controls="p-fichiers" id="o-fichiers" tabindex="-1">Fichiers</button>
           <button role="tab" aria-selected="false" aria-controls="p-partage" id="o-partage" tabindex="-1">Écran partagé</button>
           <button role="tab" aria-selected="false" aria-controls="p-ports" id="o-ports" tabindex="-1">Outils réseau</button>
           <button role="tab" aria-selected="false" aria-controls="p-tftp" id="o-tftp" tabindex="-1">Serveur TFTP</button>
@@ -206,7 +207,20 @@
           <button role="tab" aria-selected="false" aria-controls="p-themes" id="o-themes" tabindex="-1">Thèmes</button>
         </div>
 
-        <div role="tabpanel" id="p-fichiers" aria-labelledby="o-fichiers">
+        <div role="tabpanel" id="p-nouvel" aria-labelledby="o-nouvel">
+          <div class="texte">
+            <h3>Un nouvel onglet, la connexion de ton choix</h3>
+            <p>Le bouton + ou Ctrl+T ouvre une page pour choisir quoi ouvrir : SSH, Bureau à distance, VNC, Telnet, port série ou terminal du PC.</p>
+            <ul>
+              <li>Tape l'adresse et connecte-toi : le port habituel se remplit tout seul.</li>
+              <li>Ou retrouve une session enregistrée avec la recherche.</li>
+              <li>Une connexion rapide est gardée dans le dossier « Connexions rapides ».</li>
+            </ul>
+          </div>
+          <figure><img src="img/nouvel-onglet.jpg" alt="La page Nouvel onglet avec le choix du type de connexion" loading="lazy" width="1360" height="860"></figure>
+        </div>
+
+        <div role="tabpanel" id="p-fichiers" aria-labelledby="o-fichiers" hidden>
           <div class="texte">
             <h3>Les fichiers du serveur, à côté du terminal</h3>
             <p>À l'ouverture d'une session SSH, le panneau des fichiers apparaît tout seul.</p>
@@ -321,7 +335,7 @@
           </ul>
         </div>
         <div class="etape-route faite">
-          <h3>Version 0.2 <span class="etat fait">Fait</span></h3>
+          <h3>Versions 0.2 et 0.2.1 <span class="etat fait">Fait</span></h3>
           <ul>
             <li>Terminal du PC : PowerShell, CMD, WSL, Git Bash</li>
             <li>Écran partagé en 2 ou 4</li>
@@ -330,6 +344,7 @@
             <li>Création et installation de clés SSH</li>
             <li>Suivi du dossier, macros, thèmes</li>
             <li>Onglets modernisés</li>
+            <li>Page « Nouvel onglet » : choisir SSH, Bureau à distance, VNC… (0.2.1)</li>
           </ul>
         </div>
         <div class="etape-route">
