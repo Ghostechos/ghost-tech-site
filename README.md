@@ -27,7 +27,7 @@ Au premier lancement, si Windows affiche « Windows a protégé votre ordinateur
 - Rebond SSH et diffusion
 - Coffre de mots de passe chiffré
 
-**Versions 0.2 à 0.3** ✅
+**Versions 0.2 à 0.3.1** ✅
 - Terminal du PC : PowerShell, CMD, WSL, Git Bash
 - Écran partagé en 2 ou 4
 - Ping, traceroute, scanner de ports
@@ -37,6 +37,7 @@ Au premier lancement, si Windows affiche « Windows a protégé votre ordinateur
 - Onglets modernisés
 - Page « Nouvel onglet » : choisir SSH, Bureau à distance, VNC… (0.2.1)
 - Nouveau design : panneaux arrondis, onglets façon Windows 11, adresse sous chaque session (0.3)
+- Bureau à distance ouvert directement dans un onglet (0.3.1)
 
 **Ensuite** 🔜
 - [ ] Mise à jour automatique depuis l'appli
